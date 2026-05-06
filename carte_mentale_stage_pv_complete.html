@@ -1,190 +1,167 @@
-
-<h2 class="sr-only">Carte mentale complète avec fiches — Stage PV & H₂</h2>
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Carte mentale — Stage PV & H₂</title>
 <style>
-.mn{cursor:pointer}.mn rect{transition:stroke-width .12s}.mn:hover rect{opacity:.85}
-#cp{display:none;border:0.5px solid var(--color-border-secondary);border-radius:8px;margin-top:10px;overflow:hidden}
-#cp-head{padding:10px 14px;border-bottom:0.5px solid var(--color-border-tertiary);display:flex;align-items:center;gap:8px}
-#cp-bar{width:4px;min-height:20px;border-radius:2px;background:#888;align-self:stretch}
-#cp-title{font-size:14px;font-weight:500;color:var(--color-text-primary);margin:0}
-#cp-body{padding:10px 14px;display:grid;grid-template-columns:1fr 1fr;gap:0 24px}
-.sec{margin:0 0 12px}
-.sec h4{font-size:11.5px;font-weight:500;color:var(--color-text-secondary);margin:0 0 5px;padding-bottom:3px;border-bottom:0.5px solid var(--color-border-tertiary)}
-.sec ul{margin:0;padding:0 0 0 14px}
-.sec li{font-size:12px;color:var(--color-text-secondary);line-height:1.6;margin-bottom:2px}
-.sec b{color:var(--color-text-primary);font-weight:500}
-.sec p{font-size:11.5px;color:var(--color-text-secondary);margin:4px 0 0;font-style:italic}
-.stbl{width:100%;border-collapse:collapse;font-size:11.5px;margin:4px 0}
-.stbl th{padding:3px 6px;text-align:left;color:var(--color-text-secondary);border-bottom:0.5px solid var(--color-border-secondary);font-weight:500}
-.stbl td{padding:3px 6px;color:var(--color-text-secondary);border-bottom:0.5px solid var(--color-border-tertiary);vertical-align:top}
-@media(max-width:520px){#cp-body{grid-template-columns:1fr}}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,sans-serif;background:#f7f6f2;display:flex;flex-direction:column;align-items:center;padding:24px 16px;min-height:100vh}
+#wrap{width:100%;max-width:720px}
+svg{width:100%;height:auto;display:block}
+.mn{cursor:pointer}
+.mn rect{transition:filter .12s}
+.mn:hover rect{filter:brightness(.9)}
+#panel{display:none;margin-top:10px;border:1px solid #ddd;border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.07)}
+#ph{padding:12px 16px 12px 14px;font-size:14px;font-weight:600;border-bottom:1px solid #eee;border-left:4px solid #ccc}
+#pb{padding:8px 16px 12px}
+.pi{padding:7px 0;border-bottom:1px solid #f0f0f0;display:grid;grid-template-columns:160px 1fr;gap:12px;align-items:start}
+.pi:last-child{border-bottom:none}
+.pl{font-weight:600;font-size:12px;color:#333}
+.pv{font-size:12px;color:#555;line-height:1.6}
+@media(prefers-color-scheme:dark){
+  body{background:#181818}
+  #panel{background:#232323;border-color:#333}
+  #ph{border-bottom-color:#2e2e2e}
+  .pi{border-bottom-color:#2e2e2e}
+  .pl{color:#ddd}.pv{color:#999}
+}
 </style>
+</head>
+<body>
+<div id="wrap">
+<svg viewBox="0 0 680 500" xmlns="http://www.w3.org/2000/svg">
 
-<svg width="100%" viewBox="0 0 680 310" role="img">
-<title>Carte mentale — Stage PV &amp; H₂</title>
-<desc>Six thèmes cliquables. Cliquer pour afficher la fiche complète ci-dessous.</desc>
-<defs><marker id="ma" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<!-- Lignes de connexion -->
+<line x1="340" y1="267" x2="340" y2="162" stroke="#bbb" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="380" y1="267" x2="432" y2="237" stroke="#bbb" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="380" y1="313" x2="432" y2="343" stroke="#bbb" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="340" y1="313" x2="340" y2="418" stroke="#bbb" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="300" y1="313" x2="248" y2="343" stroke="#bbb" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="300" y1="267" x2="248" y2="237" stroke="#bbb" stroke-width="1.5" stroke-linecap="round"/>
 
-<line x1="340" y1="152" x2="340" y2="73" stroke="var(--color-border-secondary)" stroke-width="1.5" stroke-linecap="round"/>
-<line x1="372" y1="152" x2="408" y2="131" stroke="var(--color-border-secondary)" stroke-width="1.5" stroke-linecap="round"/>
-<line x1="372" y1="188" x2="408" y2="209" stroke="var(--color-border-secondary)" stroke-width="1.5" stroke-linecap="round"/>
-<line x1="340" y1="188" x2="340" y2="267" stroke="var(--color-border-secondary)" stroke-width="1.5" stroke-linecap="round"/>
-<line x1="308" y1="188" x2="272" y2="209" stroke="var(--color-border-secondary)" stroke-width="1.5" stroke-linecap="round"/>
-<line x1="308" y1="152" x2="272" y2="131" stroke="var(--color-border-secondary)" stroke-width="1.5" stroke-linecap="round"/>
+<!-- Centre -->
+<rect x="276" y="267" width="128" height="46" rx="10" fill="#e8e6df" stroke="#888" stroke-width="1"/>
+<text font-family="system-ui,sans-serif" font-size="13" font-weight="600" x="340" y="290" text-anchor="middle" dominant-baseline="central" fill="#333">Stage PV &amp; H₂</text>
 
-<g class="c-gray"><rect x="280" y="152" width="120" height="36" rx="8" stroke-width="1"/><text class="th" x="340" y="170" text-anchor="middle" dominant-baseline="central">Stage PV &amp; H₂</text></g>
+<!-- Semi-conducteurs -->
+<g class="mn" id="n-semi" onclick="S('semi')">
+  <rect x="275" y="118" width="130" height="44" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1"/>
+  <text font-family="system-ui,sans-serif" font-size="13" font-weight="500" x="340" y="140" text-anchor="middle" dominant-baseline="central" fill="#085041">Semi-conducteurs</text>
+</g>
 
-<g class="mn c-teal" id="n-semi" onclick="mm('semi','#0F6E56')"><rect x="285" y="37" width="110" height="36" rx="7" stroke-width="0.5"/><text class="th" x="340" y="55" text-anchor="middle" dominant-baseline="central">Semi-cond.</text></g>
-<g class="mn c-amber" id="n-cell" onclick="mm('cell','#854F0B')"><rect x="385" y="95" width="110" height="36" rx="7" stroke-width="0.5"/><text class="th" x="440" y="113" text-anchor="middle" dominant-baseline="central">Cellule PV</text></g>
-<g class="mn c-blue" id="n-mppt" onclick="mm('mppt','#185FA5')"><rect x="385" y="209" width="110" height="36" rx="7" stroke-width="0.5"/><text class="th" x="440" y="227" text-anchor="middle" dominant-baseline="central">MPPT</text></g>
-<g class="mn c-green" id="n-ray" onclick="mm('ray','#3B6D11')"><rect x="285" y="267" width="110" height="36" rx="7" stroke-width="0.5"/><text class="th" x="340" y="285" text-anchor="middle" dominant-baseline="central">Rayonnement</text></g>
-<g class="mn c-coral" id="n-hyd" onclick="mm('hyd','#993C1D')"><rect x="185" y="209" width="110" height="36" rx="7" stroke-width="0.5"/><text class="th" x="240" y="227" text-anchor="middle" dominant-baseline="central">Hydrogène</text></g>
-<g class="mn c-purple" id="n-lab" onclick="mm('lab','#534AB7')"><rect x="185" y="95" width="110" height="36" rx="7" stroke-width="0.5"/><text class="th" x="240" y="113" text-anchor="middle" dominant-baseline="central">Labo</text></g>
+<!-- Cellule PV -->
+<g class="mn" id="n-cell" onclick="S('cell')">
+  <rect x="405" y="193" width="130" height="44" rx="8" fill="#FAEEDA" stroke="#854F0B" stroke-width="1"/>
+  <text font-family="system-ui,sans-serif" font-size="13" font-weight="500" x="470" y="215" text-anchor="middle" dominant-baseline="central" fill="#633806">Cellule PV</text>
+</g>
 
-<text class="ts" x="340" y="302" text-anchor="middle" opacity="0.4">Cliquez sur un thème</text>
+<!-- MPPT -->
+<g class="mn" id="n-mppt" onclick="S('mppt')">
+  <rect x="405" y="343" width="130" height="44" rx="8" fill="#E6F1FB" stroke="#185FA5" stroke-width="1"/>
+  <text font-family="system-ui,sans-serif" font-size="13" font-weight="500" x="470" y="365" text-anchor="middle" dominant-baseline="central" fill="#0C447C">MPPT</text>
+</g>
+
+<!-- Rayonnement -->
+<g class="mn" id="n-ray" onclick="S('ray')">
+  <rect x="275" y="418" width="130" height="44" rx="8" fill="#EAF3DE" stroke="#3B6D11" stroke-width="1"/>
+  <text font-family="system-ui,sans-serif" font-size="13" font-weight="500" x="340" y="440" text-anchor="middle" dominant-baseline="central" fill="#27500A">Rayonnement</text>
+</g>
+
+<!-- Hydrogène -->
+<g class="mn" id="n-hyd" onclick="S('hyd')">
+  <rect x="145" y="343" width="130" height="44" rx="8" fill="#FAECE7" stroke="#993C1D" stroke-width="1"/>
+  <text font-family="system-ui,sans-serif" font-size="13" font-weight="500" x="210" y="365" text-anchor="middle" dominant-baseline="central" fill="#712B13">Hydrogène</text>
+</g>
+
+<!-- Labo -->
+<g class="mn" id="n-lab" onclick="S('lab')">
+  <rect x="145" y="193" width="130" height="44" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="1"/>
+  <text font-family="system-ui,sans-serif" font-size="13" font-weight="500" x="210" y="215" text-anchor="middle" dominant-baseline="central" fill="#3C3489">Labo</text>
+</g>
+
+<text font-family="system-ui,sans-serif" font-size="12" x="340" y="488" text-anchor="middle" fill="#aaa">Cliquez sur une branche pour lire son contenu</text>
 </svg>
 
-<div id="cp">
-  <div id="cp-head"><div id="cp-bar"></div><p id="cp-title"></p></div>
-  <div id="cp-body"></div>
+<div id="panel">
+  <div id="ph"></div>
+  <div id="pb"></div>
+</div>
 </div>
 
 <script>
 const D={
-semi:{title:'Semi-conducteurs & Physique PV',html:`
-<div class="sec"><h4>Bandes d'énergie</h4><ul>
-<li><b>Ev</b> — bande de valence : électrons de liaison entre atomes.</li>
-<li><b>Ec</b> — bande de conduction : siège de la conduction électrique.</li>
-<li><b>Eg (gap)</b> — bande interdite : séparation entre Ev et Ec. Plus petite que pour un isolant.</li>
-<li><b>EF</b> — niveau de Fermi : travail d'extraction des électrons. Dans un semi-cond. intrinsèque → à mi-gap.</li>
-</ul></div>
-<div class="sec"><h4>Effet photovoltaïque</h4><ul>
-<li>Photon d'énergie ≥ Eg → arrache un e⁻ de Ev vers Ec, laisse un <b>trou</b>.</li>
-<li>Migration des porteurs (e⁻ + trou) → génère un courant.</li>
-</ul></div>
-<div class="sec"><h4>Absorption & type de gap</h4><ul>
-<li><b>Gap indirect (Si)</b> : transition nécessite un <b>phonon</b> → absorption progressive → <b>200–300 μm</b> nécessaires.</li>
-<li><b>Gap direct</b> : quelques μm suffisent.</li>
-<li>Mesure expérimentale du gap : seuil d'absorption optique.</li>
-</ul></div>
-<div class="sec"><h4>Dopage</h4><ul>
-<li><b>Type N</b> : phosphore (5 e⁻ de valence) → électrons libres excédentaires.</li>
-<li><b>Type P</b> : bore (3 e⁻ de valence) → création de trous.</li>
-<li>Objectif : améliorer la conductivité et créer la jonction p-n.</li>
-</ul></div>`},
-
-cell:{title:'Cellule Photovoltaïque',html:`
-<div class="sec"><h4>Structure (3 zones)</h4>
-<table class="stbl"><tr><th>Zone</th><th>Type</th><th>Épaisseur</th><th>Concentration</th></tr>
-<tr><td>Émetteur</td><td>n⁺</td><td>0,3 μm</td><td>1–2×10²⁰ cm⁻³ (P)</td></tr>
-<tr><td>Déplétion (w)</td><td>—</td><td>~0,3 μm</td><td>s'étend dans la base</td></tr>
-<tr><td>Base</td><td>p₀</td><td>200–300 μm</td><td>5×10¹⁵–10¹⁶ cm⁻³ (B)</td></tr>
-</table></div>
-<div class="sec"><h4>Pertes radiatives</h4><ul>
-<li><b>Photons IR</b> (énergie < Eg) → traversent sans absorption → <b>18%</b> pertes.</li>
-<li><b>Photons UV</b> (énergie >> Eg) → une paire e⁻/trou, excédent → chaleur → <b>28%</b> pertes.</li>
-</ul></div>
-<div class="sec"><h4>Schéma équivalent</h4><ul>
-<li><b>Iph</b> : courant photogénéré ∝ éclairement.</li>
-<li><b>Rs</b> : résistance série (contacts, grille). <b>Rsh</b> : résistance de shunt (fuites).</li>
-<li>I = Iph − Id − I_Rsh</li>
-</ul></div>
-<div class="sec"><h4>Performances</h4><ul>
-<li><b>FF</b> = Pm / (Icc × Vco) — facteur de forme.</li>
-<li>Rendement ηC = <b>16–26%</b> (modules jusqu'à 22,2% — SUNPOWER).</li>
-<li>Améliorations : pyramides antireflet, passivation, champ arrière p⁺.</li>
-<li>Taux de foisonnement Tf = surface cellules / surface module.</li>
-</ul></div>`},
-
-mppt:{title:'MPPT — Maximum Power Point Tracking',html:`
-<div class="sec"><h4>Principe</h4><ul>
-<li>Adapte en permanence VMPP / IMPP pour extraire Pmax quelle que soit l'irradiance.</li>
-<li>Le MPP est recherché par algorithme essai-erreur.</li>
-</ul></div>
-<div class="sec"><h4>Perturb & Observe / Hill Climbing</h4><ul>
-<li>P&O : perturbe la <b>tension</b> → observe ΔP → ajuste direction.</li>
-<li>Hill Climbing : perturbe le <b>rapport cyclique</b> du convertisseur.</li>
-<li>✓ Simple, le plus utilisé. ✗ Oscillations permanentes, erratique sous nuages rapides.</li>
-<li>Améliorations : pas variable, logique floue, algorithme 2 étapes.</li>
-</ul></div>
-<div class="sec"><h4>Incremental Conductance</h4><ul>
-<li>Condition au MPP : <b>dI/dV = −I/V</b>.</li>
-<li>✓ Sait quand il est au MPP → arrête de perturber.</li>
-<li>✓ Stable sous irradiance variable rapide.</li>
-<li>✗ Nécessite DSP + capteurs V et I + mémorisation.</li>
-</ul></div>
-<div class="sec"><h4>Autres méthodes</h4><ul>
-<li><b>Beta</b> : variable β quasi-constante au MPP → boucle fermée simple.</li>
-<li><b>Fixed Duty Cycle</b> : plus simple, sans retour, réglage unique.</li>
-<li>+20 méthodes : logique floue, réseaux de neurones, balayage de tension…</li>
-<li>Critères : vitesse de convergence, ripple, tracking factor, comportement ombrage partiel.</li>
-</ul></div>
-<div class="sec"><h4>Matériel labo</h4><ul>
-<li><b>MPPT 100 + CerboGX</b> (Victron) : installation réelle, supervision complète.</li>
-<li>Comparaison mesures réelles vs simulées (JNE).</li>
-</ul></div>`},
-
-ray:{title:'Rayonnement Solaire',html:`
-<div class="sec"><h4>Types de rayonnement</h4>
-<table class="stbl"><tr><th>Type</th><th>Description</th></tr>
-<tr><td><b>Direct</b></td><td>Traverse l'atmosphère sans modification.</td></tr>
-<tr><td><b>Diffus</b></td><td>Diffusé par particules (nuages, aérosols, bâtiments). Pas de direction privilégiée.</td></tr>
-<tr><td><b>Réfléchi</b></td><td>Réfléchi par le sol, la végétation. Albédo = 0 pour un corps noir.</td></tr>
-<tr><td><b>Global</b></td><td><b>Direct + Diffus + Réfléchi.</b></td></tr>
-</table></div>
-<div class="sec"><h4>Station météo (labo)</h4><ul>
-<li>Mesures : irradiance IR, UV, humidité, vitesse du vent.</li>
-<li><b>Skyviewer</b> : mini-ordinateur qui numérise les données mesurées.</li>
-<li>1 des <b>11 stations</b> de ce type dans le monde.</li>
-</ul></div>`},
-
-hyd:{title:'Hydrogène — Production & Stockage',html:`
-<div class="sec"><h4>Chaîne complète</h4><ul>
-<li>PV → électricité → <b>Électrolyseur</b> → H₂ stocké → <b>Pile à combustible</b> → électricité.</li>
-<li>Intérêt : stocker l'excédent solaire (beau temps) pour le restituer (période nuageuse).</li>
-</ul></div>
-<div class="sec"><h4>Électrolyse de l'eau</h4><ul>
-<li>Courant dans l'eau → <b>H₂ (cathode)</b> + O₂ (anode).</li>
-<li>Alimentée par PV. Utilise de l'air ambiant pour former l'eau.</li>
-</ul></div>
-<div class="sec"><h4>Montage des électrolyseurs</h4>
-<table class="stbl"><tr><th>Montage</th><th>Tension</th><th>Débit H₂</th><th>Rendement</th></tr>
-<tr><td>Série</td><td>Vmodule/n</td><td>Diminue</td><td>Augmente</td></tr>
-<tr><td><b>Parallèle ✓</b></td><td>Constante</td><td>× n</td><td>Stable</td></tr>
-</table><p>→ Parallèle préférable : débit proportionnel, rendement stable.</p></div>
-<div class="sec"><h4>Diodes de blocage</h4><ul>
-<li>Bloquent le courant vers les panneaux ombragés → évitent les points chauds.</li>
-<li>Empêchent les batteries de se décharger dans les panneaux la nuit.</li>
-</ul></div>`},
-
-lab:{title:'Visite du Labo',html:`
-<div class="sec"><h4>Salle 1 — Conversion d'énergie</h4><ul>
-<li>Objectif : réduire les conversions CA↔CC successives (pertes à chaque étape).</li>
-<li><b>PoE</b> (Power over Ethernet) : alimentation électrique via câble réseau.</li>
-<li>Conversion électricité → onde (WiFi/4G) → reconversion chez le récepteur.</li>
-</ul></div>
-<div class="sec"><h4>Salle 2 — Fabrication & Émulation</h4><ul>
-<li>Gravure circuits : attaque acide en moule ou fraisage CNC.</li>
-<li><b>JNE (Jumeau Numérique d'Enseignement)</b> : simule PV, éolienne… en temps réel via alimentations programmables.</li>
-<li><b>MPPT 100 + CerboGX</b> (Victron) : installation réelle → comparaison réel vs simulé.</li>
-</ul></div>
-<div class="sec"><h4>Salle 4 — Hydrogène</h4><ul>
-<li>Électrolyseur alimenté par PV → H₂ produit et stocké.</li>
-<li>Pile à combustible → reconversion H₂ en électricité.</li>
-<li>Chaîne complète autonome : production → stockage → restitution.</li>
-</ul></div>`}
+  semi:{l:"Semi-conducteurs & Physique PV",c:"#0F6E56",i:[
+    ["Bandes Ec / Ev","Ec = bas de la bande de conduction (siège du courant). Ev = haut de la bande de valence (électrons liants entre atomes)."],
+    ["Gap Eg","Zone d'énergie interdite entre Ev et Ec. Petit gap → semi-conducteur. Grand gap → isolant. Mesurable via le seuil d'absorption optique."],
+    ["Niveau de Fermi EF","Énergie d'équilibre des porteurs. Dans un semi-conducteur intrinsèque : EF à mi-gap."],
+    ["Si — gap indirect","Transition Ev→Ec nécessite un phonon (vibration du réseau) → absorption progressive → 200–300 μm nécessaires (vs quelques μm pour un gap direct)."],
+    ["Dopage N (phosphore)","5 e⁻ de valence → donneur d'électrons. Porteurs majoritaires : électrons. [P] = 1–2×10²⁰ cm⁻³ dans l'émetteur."],
+    ["Dopage P (bore)","3 e⁻ de valence → accepteur, crée des trous. Porteurs majoritaires : trous. [B] = 5×10¹⁵ cm⁻³ dans la base."],
+  ]},
+  cell:{l:"Cellule Photovoltaïque",c:"#854F0B",i:[
+    ["Émetteur n⁺ (E)","≈ 0.3 μm. [P] = 1–2×10²⁰ cm⁻³. Zone en surface, exposée à la lumière."],
+    ["Zone de déplétion (w)","≈ 0.3 μm à la jonction p-n. Champ E interne sépare e⁻ et trous. S'étend principalement dans la base."],
+    ["Base p₀ (B)","200–300 μm. [B] = 5×10¹⁵ cm⁻³. Zone la plus épaisse, absorbe le proche infrarouge."],
+    ["Pertes radiatives","IR (sous le gap) → 18% perdus. UV (sur le gap) → excédent en chaleur → 28% perdus."],
+    ["Schéma équivalent","I = Iph − Id − V/Rsh. Source Iph (∝ éclairement) + diode + Rs (contacts) + Rsh (fuite)."],
+    ["FF & Rendement","FF = Pm / (Icc × Vco). ηC = 16–26% (2018). Meilleurs modules : 22.2% (SUNPOWER)."],
+    ["Améliorations","Pyramides/nid-d'abeilles (piégeage lumière). Passivation. Sur-dopage n⁺ sous contacts. Champ arrière p⁺."],
+  ]},
+  mppt:{l:"MPPT — Maximum Power Point Tracking",c:"#185FA5",i:[
+    ["Principe","Adapter VMPP/IMPP en permanence pour extraire Pmax quelles que soient T° et irradiance."],
+    ["Fixed Duty Cycle","Le plus simple. Réglage unique jamais actualisé. Aucun retour d'information."],
+    ["Méthode Beta","Variable β quasi-constante au MPP → boucle fermée sur référence β constante."],
+    ["Perturb & Observe","Perturbe V, observe ΔP. ΔP>0 → même sens, ΔP<0 → sens inverse. Le plus utilisé."],
+    ["Hill Climbing","Même principe que P&O mais perturbe le rapport cyclique du convertisseur."],
+    ["Incremental Conductance","Condition MPP : dI/dV = −I/V. Sait quand il est au MPP → arrête. Robuste sous irradiance variable."],
+    ["Limites P&O","Grand pas → rapide mais oscillations. Petit pas → précis mais lent. Erratique sous nuage partiel."],
+    ["CerboGX + MPPT100","Contrôleur Victron Energy réel dans le labo. Supervision complète. Comparé au JNE simulé."],
+  ]},
+  ray:{l:"Rayonnement Solaire",c:"#3B6D11",i:[
+    ["Direct","Traverse l'atmosphère sans modification. Vient directement du disque solaire."],
+    ["Diffus","Diffusé par nuages, aérosols, bâtiments. Pas de direction privilégiée."],
+    ["Réfléchi","Réfléchi par le sol, végétation, bâtiments. Caractérisé par l'albédo (corps noir → albédo = 0)."],
+    ["Global","Global = Direct + Diffus + Réfléchi."],
+    ["Station météo (labo)","Mesure IR, UV, humidité, vent. Skyviewer numérise. 11 stations de ce type dans le monde."],
+  ]},
+  hyd:{l:"Hydrogène — Production & Stockage",c:"#993C1D",i:[
+    ["Chaîne complète","PV → élec → Électrolyseur → H₂ stocké → Pile à combustible → élec. Stocke l'excédent solaire."],
+    ["Électrolyse","Courant (PV) dans l'eau → H₂ à la cathode + O₂ à l'anode."],
+    ["Pile à combustible","H₂ + O₂ → électricité + eau. Réaction inverse de l'électrolyse."],
+    ["Montage parallèle ✓","Tension constante → débit ×n, rendement stable. À privilégier."],
+    ["Montage série ✗","Tension divisée par n → débit chute. Moins efficace."],
+    ["Diodes de blocage","Protègent les panneaux ombragés. Empêchent la décharge batterie la nuit."],
+  ]},
+  lab:{l:"Visite du Laboratoire",c:"#534AB7",i:[
+    ["Salle 1 — CC/CA","Limiter les conversions CA↔CC (pertes). Distribution CC directe. PoE. Transmission via ondes WiFi/4G."],
+    ["JNE — Jumeau Numérique","Simule en temps réel PV, éolienne… via alimentations programmables. Comparé au système Victron réel."],
+    ["Salle 2 — Gravure","Attaque acide en moule ou fraisage CNC. Désormais ils achètent directement les circuits."],
+    ["MPPT100 + CerboGX","Installation Victron réelle. Comparaison mesures réelles vs JNE simulé."],
+    ["Salle 4 — Hydrogène","Électrolyseur (alimenté PV) → H₂ → pile à combustible → électricité. Chaîne complète visible."],
+    ["Station météo","IR, UV, humidité, vent. Skyviewer. 11 stations de ce type dans le monde."],
+  ]}
 };
 
 let cur=null;
-function mm(id,color){
+function S(id){
+  const panel=document.getElementById('panel');
+  const ph=document.getElementById('ph');
+  const pb=document.getElementById('pb');
   if(cur){
-    document.getElementById('n-'+cur).querySelector('rect').setAttribute('stroke-width','0.5');
-    if(cur===id){cur=null;document.getElementById('cp').style.display='none';return;}
+    const old=document.getElementById('n-'+cur);
+    if(old)old.querySelector('rect').setAttribute('stroke-width','1');
   }
-  document.getElementById('n-'+id).querySelector('rect').setAttribute('stroke-width','1.5');
+  if(cur===id){panel.style.display='none';cur=null;return;}
   cur=id;
-  document.getElementById('cp-bar').style.background=color;
-  document.getElementById('cp-title').textContent=D[id].title;
-  document.getElementById('cp-body').innerHTML=D[id].html;
-  document.getElementById('cp').style.display='block';
+  document.getElementById('n-'+id).querySelector('rect').setAttribute('stroke-width','2.5');
+  ph.style.color=D[id].c;
+  ph.style.borderLeftColor=D[id].c;
+  ph.textContent=D[id].l;
+  pb.innerHTML=D[id].i.map(([l,v])=>`<div class="pi"><span class="pl">${l}</span><span class="pv">${v}</span></div>`).join('');
+  panel.style.display='block';
+  panel.scrollIntoView({behavior:'smooth',block:'nearest'});
 }
 </script>
+</body>
+</html>
